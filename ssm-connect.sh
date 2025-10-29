@@ -152,9 +152,11 @@ header=$'InstanceId\tName\tAZ\tPrivateIp\tState\tPlatform\tImageId'
 list=$"${header}
 ${instances_ts}"
 
+formatted_list=$(printf "%s\n" "$list" | column -t -s $'\t')
+
 select_line=""
 if command -v fzf >/dev/null 2>&1; then
-  select_line=$(printf "%s\n" "$list" | fzf --height=40% --reverse --with-nth=1,2,3,4,5,6 --header-lines=1 --prompt="Select instance: ")
+  select_line=$(printf "%s\n" "$formatted_list" | fzf --height=40% --reverse --with-nth=1,2,3,4,5,6 --header-lines=1 --prompt="Select instance: ")
 else
   echo "ERROR: fzf not found; please install - https://github.com/junegunn/fzf" >&2
   exit 1
