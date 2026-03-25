@@ -95,7 +95,7 @@ if [ "${REGION_FROM_ARG}" = false ]; then
   regions=$(list_regions)
   if [ -z "${regions}" ]; then
     # Fallback list if API call fails
-    regions="us-east-1\nus-west-2\neu-west-1\neu-central-1\neu-north-1\nap-south-1\nap-northeast-1\nap-southeast-1\nap-southeast-2"
+    regions="us-east-1 us-west-2 eu-west-1 eu-central-1 eu-north-1 ap-south-1 ap-northeast-1 ap-southeast-1 ap-southeast-2"
   fi
 
   if command -v fzf >/dev/null 2>&1; then
